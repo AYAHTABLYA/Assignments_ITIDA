@@ -1,7 +1,7 @@
-﻿using Assignment1.Models;
+﻿using Task1.Models;
 using System;
 
-namespace Assignment1
+namespace Task1
 {
     internal class Program
     {

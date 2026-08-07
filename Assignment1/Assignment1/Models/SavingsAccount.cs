@@ -1,4 +1,4 @@
-﻿namespace Assignment1.Models
+﻿namespace Task1.Models
 {
     internal class SavingsAccount : BankAccount
     {
