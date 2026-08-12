@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Task1.Middleware;
 using Task1.Models;
 namespace Task1.Controllers
 {
@@ -26,18 +27,23 @@ namespace Task1.Controllers
             var product = Products.FirstOrDefault(p => p.Id == id);
             if (product == null)
             {
-                return NotFound();
+                 throw new NotFoundException("Product not found."); 
             }
             return Ok(product);
         }
         [HttpPost]
         public IActionResult CreateProduct(Product product)
         {
+
+            if (Products.Any(p => p.Name.Equals(product.Name, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new ConflictException("Product with the same name already exists.");
+            }
+
             product.Id=Products.Any() ? Products.Max(p => p.Id) + 1 : 1;
             Products.Add(product);
 
             return CreatedAtAction(nameof(GetProduct), new { id = product.Id }, product);
-
 
         }
 
@@ -47,7 +53,7 @@ namespace Task1.Controllers
             var existingProduct = Products.FirstOrDefault(p => p.Id == id);
             if (existingProduct == null)
             {
-                return NotFound();
+                throw new NotFoundException("Product not found.");
             }
 
             Products.Remove(existingProduct);
@@ -63,7 +69,7 @@ namespace Task1.Controllers
             var product = Products.FirstOrDefault(p => p.Id == id);
             if (product == null)
             {
-                return NotFound();
+                throw new NotFoundException("Product not found.");
             }
             else
             {
