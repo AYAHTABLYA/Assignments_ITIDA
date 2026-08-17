@@ -1,6 +1,8 @@
 ﻿
 using Asp.Versioning;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Task1.Models;
 using Task1.Services;
 
 namespace Task1.Controllers
@@ -16,17 +18,10 @@ namespace Task1.Controllers
             _taskService = taskService;
         }
         [HttpGet]
-        public IActionResult GetTasks()
+        public IActionResult GetTasks([FromQuery] TaskFilterParam param)
         {
-            var tasks = _taskService.GetTasks();
-
-            return Ok(tasks.Select(t => new
-            {
-                t.Id,
-                t.Title,
-                t.IsCompleted
-            }));
-
+            var tasks = _taskService.GetTasks(param);
+            return Ok(tasks);
 
 
         }

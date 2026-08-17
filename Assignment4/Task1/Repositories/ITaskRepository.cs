@@ -5,6 +5,6 @@ namespace Task1.Repositories
 {
     public interface ITaskRepository
     {
-       IEnumerable<TaskApi> GetAll();
+        IEnumerable<TaskApi> GetAll();
     }
 }

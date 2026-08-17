@@ -37,9 +37,6 @@ namespace Task1.Repositories
             }
         };
 
-        public IEnumerable<TaskApi> GetAll()
-        {
-            return _tasks;
-        }
+        public IEnumerable<TaskApi> GetAll() => _tasks;
     }
 }
