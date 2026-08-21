@@ -1,42 +1,40 @@
-﻿using Task1.Models;
+﻿using Task1.Data;
+using Task1.Models;
+using Microsoft.EntityFrameworkCore;
+using static Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions;
 
 namespace Task1.Repositories
 {
     public class TaskRepository : ITaskRepository
     {
-        private readonly List<TaskApi> _tasks = new()
+        private readonly ApplicationDbContext _context;
+        public TaskRepository(ApplicationDbContext context) => _context = context;
+        public async Task<TaskApi?> GetByIdAsync(int id) =>
+       await _context.TasksApi.FindAsync(id);
+
+        public async Task AddAsync(TaskApi task) => await _context.TasksApi.AddAsync(task);
+
+        public Task UpdateAsync(TaskApi task)
         {
-            new TaskApi
-            {
-                Id = 1,
-                Title = "Learn API Versioning",
-                IsCompleted = false,
-                Status = "pending",
-                DueDate = DateTime.Now.AddDays(3),
-                CreatedAt = DateTime.Now
-            },
+            _context.TasksApi.Update(task);
+            return Task.CompletedTask;
+        }
+        public async Task<Task> DeleteAsync(TaskApi task)
+        {
 
-            new TaskApi
-            {
-                Id = 2,
-                Title = "Practice Web API",
-                IsCompleted = true,
-                Status = "completed",
-                DueDate = DateTime.Now.AddDays(1),
-                CreatedAt = DateTime.Now
-            },
+            _context.TasksApi.Remove(task);
+            return Task.CompletedTask;
 
-            new TaskApi
-            {
-                Id = 3,
-                Title = "Test V2 API",
-                IsCompleted = false,
-                Status = "in-progress",
-                DueDate = DateTime.Now.AddDays(5),
-                CreatedAt = DateTime.Now
-            }
-        };
 
-        public IEnumerable<TaskApi> GetAll() => _tasks;
-    }
-}
+
+        }
+       public Task SaveChangesAsync() => _context.SaveChangesAsync();
+
+
+        public async Task<TaskApi?> Login(TaskApi task)
+        {
+         var query = await _context.TasksApi.AsQueryable();
+           if 
+        }
+
+    } }

@@ -5,6 +5,7 @@ namespace Task1.Services
 {
     public interface ITaskService
     {
-        PagedResult<TaskApi> GetTasks( TaskFilterParam param);
+        Task<TaskApi> CreateTask(TaskApi task);
+        Task<PagedResult<TaskApi>> GetTasksAsync(TaskFilterParam param);
     }
 }

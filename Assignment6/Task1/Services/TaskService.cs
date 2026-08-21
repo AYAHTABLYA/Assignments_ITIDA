@@ -1,5 +1,6 @@
 ﻿using Task1.Models;
 using Task1.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace Task1.Services
 {
@@ -7,26 +8,23 @@ namespace Task1.Services
     {
         private readonly ITaskRepository _taskRepository;
 
-        private static readonly Dictionary<string, Func<TaskApi, object>> SortableFields =
-            new(StringComparer.OrdinalIgnoreCase)
-        {
-            { "title", t => t.Title },
-            { "duedate", t => t.DueDate },
-            { "createdat", t => t.CreatedAt },
-            { "status", t => t.Status }
-        };
-
         public TaskService(ITaskRepository taskRepository)
         {
             _taskRepository = taskRepository;
         }
 
-        public PagedResult<TaskApi> GetTasks(TaskFilterParam param)
+        public async Task<TaskApi> CreateTask(TaskApi task)
         {
-            IEnumerable<TaskApi> tasks = _taskRepository.GetAll();
+            return await _taskRepository.CreateAsync(task);
+        }
+       
+
+        public  async Task<PagedResult<TaskApi>> GetTasksAsync(TaskFilterParam param)
+        {
+            IQueryable<TaskApi> tasks = _taskRepository.GetAllQueryable();
 
             if (!string.IsNullOrWhiteSpace(param.Search))
-                tasks = tasks.Where(t => t.Title.Contains(param.Search, StringComparison.OrdinalIgnoreCase));
+                tasks = tasks.Where(t => t.Title.ToLower().Contains(param.Search.ToLower()));
 
             if (param.IsCompleted.HasValue)
                 tasks = tasks.Where(t => t.IsCompleted == param.IsCompleted.Value);
@@ -37,14 +35,19 @@ namespace Task1.Services
             if (param.CreatedBefore.HasValue)
                 tasks = tasks.Where(t => t.CreatedAt <= param.CreatedBefore.Value);
 
-            var totalCount = tasks.Count();   
+            var totalCount = await tasks.CountAsync();
 
-            if (!string.IsNullOrWhiteSpace(param.SortBy) && SortableFields.TryGetValue(param.SortBy, out var keySelector))
-                tasks = tasks.OrderBy(keySelector);
-            else
-                tasks = tasks.OrderBy(t => t.CreatedAt);
-
-            tasks = tasks.Skip((param.page - 1) * param.PageSize).Take(param.PageSize).ToList();
+            tasks = (param.SortBy?.ToLower()) switch
+            {
+                "title" => tasks.OrderBy(t => t.Title),
+                "duedate" => tasks.OrderBy(t => t.DueDate),
+                "status" => tasks.OrderBy(t => t.Status),
+                _ => tasks.OrderBy(t => t.CreatedAt)
+            };
+            var items = await tasks
+            .Skip((param.page - 1) * param.PageSize)
+            .Take(param.PageSize)
+            .ToListAsync();
 
             return new PagedResult<TaskApi>
             {
