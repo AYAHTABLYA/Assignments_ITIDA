@@ -1,6 +1,4 @@
-﻿
-using Asp.Versioning;
-using Microsoft.AspNetCore.Http.HttpResults;
+﻿using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Task1.DTOs;
 using Task1.Models;
@@ -18,29 +16,19 @@ namespace Task1.Controllers
         {
             _taskService = taskService;
         }
-        
+
         [HttpGet]
-        public async Task<ActionResult<PagedResult<TaskApi>>> GetAll([FromQuery] TaskFilterParam param)
+        public async Task<ActionResult<PagedResult<TaskSummaryDTO>>> GetAll([FromQuery] TaskFilterParam param)
         {
-            var result = await _taskService.GetTasksAsync(param);
+            var result = await _taskService.GetAllAsync(param);
             return Ok(result);
         }
 
         [HttpPost]
-        public async Task<ActionResult<TaskRequestDTO>> CreateTask([FromBody] TaskApi task)
+        public async Task<ActionResult<TaskItemDTO>> CreateTask([FromBody] CreateTaskRequestDTO request)
         {
-            // Assuming you have a method to create a task in your service
-            var createdTask = await _taskService.CreateTask(task);
-
-            return Ok(new TaskRequestDTO
-            {
-                Title = createdTask.Title,
-                IsCompleted = createdTask.IsCompleted,
-                Status = createdTask.Status,
-                DueDate = createdTask.DueDate,
-                CreatedAt = createdTask.CreatedAt
-            });
+            var created = await _taskService.CreateAsync(request);
+            return Ok(created);
         }
-
     }
 }

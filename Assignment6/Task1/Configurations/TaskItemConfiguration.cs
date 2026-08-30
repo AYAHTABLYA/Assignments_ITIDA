@@ -8,6 +8,7 @@ namespace Task1.Configurations
     {
         public void Configure(EntityTypeBuilder<TaskItem> entity)
         {
+            entity.ToTable("TaskItems");
             entity.HasKey(e => e.Id);
 
             entity.Property(e => e.Title)
@@ -20,7 +21,7 @@ namespace Task1.Configurations
             entity.HasOne(e => e.User)
                   .WithMany(u => u.Tasks)
                   .HasForeignKey(e => e.UserId);
-                 
+
         }
     }
 }

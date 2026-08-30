@@ -15,14 +15,14 @@ namespace Task1.Repositories
 
         public async Task<TaskItem> CreateTask(TaskItem task)
         {
-            _dbcontext.Tasks.Add(task);
+            _dbcontext.TaskItems.Add(task);
             await _dbcontext.SaveChangesAsync();
             return task;
         }
 
         public async Task<List<TaskItem>> GetAll()
         {
-            return await _dbcontext.Tasks.ToListAsync<TaskItem>();
+            return await _dbcontext.TaskItems.ToListAsync<TaskItem>();
         }
     }
 }
