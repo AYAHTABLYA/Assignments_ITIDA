@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Task1.Configurations;
+//using Task1.Configurations;
 using Task1.Models;
 namespace Task1.Data
 {
     public class ApplicationDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
-        public DbSet<TaskItem> TaskItems { get; set; }
+        //public DbSet<TaskItem> TaskItems { get; set; }
         public DbSet<TaskApi> Tasks { get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
       : base(options)
@@ -19,6 +19,10 @@ namespace Task1.Data
 
                 entity.HasKey(e => e.Id);
                 entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
+                entity.Property(e => e.Email).IsRequired().HasMaxLength(100);
+                    entity.HasIndex(e => e.Email).IsUnique();
+                entity.Property(e => e.PasswordHash).IsRequired().HasMaxLength(256);
+                entity.Property(e => e.Role).HasMaxLength(50);
 
             }
             );
@@ -32,12 +36,17 @@ namespace Task1.Data
                 entity.Property(e => e.DueDate);
                 entity.Property(e => e.CreatedAt);
                 entity.Property(e => e.UpdatedAt);
+                entity.HasOne(e => e.User)
+                    .WithMany(u => u.Tasks)
+                    .HasForeignKey(e => e.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
+
             }
             );
 
 
-            modelBuilder.ApplyConfiguration(new TaskItemConfiguration());
-            base.OnModelCreating(modelBuilder);
+            //modelBuilder.ApplyConfiguration(new TaskItemConfiguration());
+            //base.OnModelCreating(modelBuilder);
         }
 
 

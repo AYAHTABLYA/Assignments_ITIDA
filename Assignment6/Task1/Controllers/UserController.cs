@@ -8,9 +8,9 @@ namespace Task1.Controllers
     [Route("api/Users")]
     public class UserController : ControllerBase
     {
-        private IUserServicecs _userService;
+        private IUserService _userService;
 
-        public UserController(IUserServicecs userService)
+        public UserController(IUserService userService)
         {
             _userService = userService;
         }

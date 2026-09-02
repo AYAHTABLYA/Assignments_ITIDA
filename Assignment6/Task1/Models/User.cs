@@ -4,7 +4,14 @@
     {
         public int Id { get; set; }
         public required string Name { get; set; }
-        public List<TaskItem> Tasks { get; set; } = new List<TaskItem>();
+        public List<TaskApi> Tasks { get; set; } = new();
+
+
+        public required string Email { get; set; }
+
+        public required string PasswordHash { get; set; }
+
+        public string Role { get; set; } = "User";
 
     }
 }

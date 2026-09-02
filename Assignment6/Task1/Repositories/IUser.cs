@@ -6,10 +6,10 @@ namespace Task1.Repositories
     {
         public Task<User> CreateUser(User user);
         public Task <List<User>> GetAll();
-        
-           
-         
-        
+
+        Task<User?> GetByEmail(string email);
+
+
 
 
 

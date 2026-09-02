@@ -3,7 +3,7 @@ using Task1.Repositories;
 
 namespace Task1.Services
 {
-    public class UserServices : IUserServicecs
+    public class UserServices : IUserService
 
     {
         private readonly IUser _UserRepo;
@@ -20,5 +20,12 @@ namespace Task1.Services
         {
             return await _UserRepo.GetAll();
         }
+
+
+        public async Task<User?> GetByEmail(string email)
+        {
+            return await _UserRepo.GetByEmail(email);
+        }
+
     }
 }

@@ -19,21 +19,29 @@ namespace Task1.Services
             _mapper = mapper;
         }
 
-        public async Task<PagedResult<TaskSummaryDTO>> GetAllAsync(TaskFilterParam param)
+        public async Task<PagedResult<TaskSummaryDTO>> GetAllAsync(
+            TaskFilterParam param,
+            int userId)
         {
-            IQueryable<TaskApi> tasks = _taskRepository.GetAllQueryable();
+            IQueryable<TaskApi> tasks = _taskRepository
+                .GetAllQueryable()
+                .Where(t => t.UserId == userId);
 
             if (!string.IsNullOrWhiteSpace(param.Search))
-                tasks = tasks.Where(t => t.Title.ToLower().Contains(param.Search.ToLower()));
+                tasks = tasks.Where(t =>
+                    t.Title.ToLower().Contains(param.Search.ToLower()));
 
             if (param.IsCompleted.HasValue)
-                tasks = tasks.Where(t => t.IsCompleted == param.IsCompleted.Value);
+                tasks = tasks.Where(t =>
+                    t.IsCompleted == param.IsCompleted.Value);
 
             if (param.CreatedAfter.HasValue)
-                tasks = tasks.Where(t => t.CreatedAt >= param.CreatedAfter.Value);
+                tasks = tasks.Where(t =>
+                    t.CreatedAt >= param.CreatedAfter.Value);
 
             if (param.CreatedBefore.HasValue)
-                tasks = tasks.Where(t => t.CreatedAt <= param.CreatedBefore.Value);
+                tasks = tasks.Where(t =>
+                    t.CreatedAt <= param.CreatedBefore.Value);
 
             var totalCount = await tasks.CountAsync();
 
@@ -45,11 +53,11 @@ namespace Task1.Services
                 _ => tasks.OrderBy(t => t.CreatedAt)
             };
 
-          
             var items = await tasks
                 .Skip((param.page - 1) * param.PageSize)
                 .Take(param.PageSize)
-                .ProjectTo<TaskSummaryDTO>(_mapper.ConfigurationProvider)
+                .ProjectTo<TaskSummaryDTO>(
+                    _mapper.ConfigurationProvider)
                 .ToListAsync();
 
             return new PagedResult<TaskSummaryDTO>
@@ -61,38 +69,74 @@ namespace Task1.Services
             };
         }
 
-        public async Task<TaskItemDTO?> GetByIdAsync(int id)
+        public async Task<TaskItemDTO?> GetByIdAsync(
+            int id,
+            int userId)
         {
-            var task = await _taskRepository.GetByIdAsync(id);
-            return task is null ? null : _mapper.Map<TaskItemDTO>(task);
+            var task = await _taskRepository
+                .GetAllQueryable()
+                .FirstOrDefaultAsync(t =>
+                    t.Id == id &&
+                    t.UserId == userId);
+
+            return task is null
+                ? null
+                : _mapper.Map<TaskItemDTO>(task);
         }
 
-        public async Task<TaskItemDTO> CreateAsync(CreateTaskRequestDTO request)
+        public async Task<TaskItemDTO> CreateAsync(
+            CreateTaskRequestDTO request,
+            int userId)
         {
             var task = _mapper.Map<TaskApi>(request);
+
+            // UserId comes from the authenticated user's JWT
+            task.UserId = userId;
+
             await _taskRepository.AddAsync(task);
             await _taskRepository.SaveChangesAsync();
+
             return _mapper.Map<TaskItemDTO>(task);
         }
 
-        public async Task<TaskItemDTO?> UpdateAsync(int id, UpdateTaskRequestDTO request)
+        public async Task<TaskItemDTO?> UpdateAsync(
+            int id,
+            UpdateTaskRequestDTO request,
+            int userId)
         {
-            var task = await _taskRepository.GetByIdAsync(id);
-            if (task is null) return null;
+            var task = await _taskRepository
+                .GetAllQueryable()
+                .FirstOrDefaultAsync(t =>
+                    t.Id == id &&
+                    t.UserId == userId);
 
-            _mapper.Map(request, task); 
+            if (task is null)
+                return null;
+
+            _mapper.Map(request, task);
+
             _taskRepository.Update(task);
             await _taskRepository.SaveChangesAsync();
+
             return _mapper.Map<TaskItemDTO>(task);
         }
 
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<bool> DeleteAsync(
+            int id,
+            int userId)
         {
-            var task = await _taskRepository.GetByIdAsync(id);
-            if (task is null) return false;
+            var task = await _taskRepository
+                .GetAllQueryable()
+                .FirstOrDefaultAsync(t =>
+                    t.Id == id &&
+                    t.UserId == userId);
+
+            if (task is null)
+                return false;
 
             _taskRepository.Delete(task);
             await _taskRepository.SaveChangesAsync();
+
             return true;
         }
     }

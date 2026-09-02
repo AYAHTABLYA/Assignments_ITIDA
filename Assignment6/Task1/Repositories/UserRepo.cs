@@ -24,6 +24,13 @@ namespace Task1.Repositories
         public async Task<List<User>> GetAll()
         {
            return await _dbcontext.Users.ToListAsync<User>();
+
+        }
+
+        public async Task<User?> GetByEmail(string email)
+        {
+            return await _dbcontext.Users
+                .FirstOrDefaultAsync(u => u.Email == email);
         }
     }
 }
