@@ -20,16 +20,12 @@ namespace Task1.Controllers
             _userService = userService;
             _jwtService = jwtService;
         }
-
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequestDTO request)
         {
             var user = await _userService.Login(request);
 
-            if (user == null ||
-                !BCrypt.Net.BCrypt.Verify(
-                    request.Password,
-                    user.Password))
+            if (user == null)
             {
                 return Unauthorized(new
                 {
@@ -43,6 +39,7 @@ namespace Task1.Controllers
             {
                 token
             });
+        
         }
 
         [HttpPost("register")]

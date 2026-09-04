@@ -83,8 +83,9 @@ namespace Task1.Services
         public async Task<TaskItemDTO?> GetByIdForAuthorizationAsync(int id)
         {
             var task = await _taskRepository
-                .GetAllQueryable()
-                .FirstOrDefaultAsync(t => t.Id == id);
+     .GetAllQueryable()
+     .Include(t => t.User)
+     .FirstOrDefaultAsync(t => t.Id == id);
 
             if (task == null)
                 return null;

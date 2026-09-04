@@ -5,10 +5,10 @@ namespace Task1.Services
 {
     public interface IUserService
     {
-        public Task<User> CreateUser(User user);
-        public Task <List<User>>GetAll();
-        public Task<User> Login(LoginRequestDTO requestDTO);
+        Task<User> CreateUser(User user);
+        Task<List<User>> GetAll();
+
        
-        Task Login(string email);
+        Task<User?> Login(LoginRequestDTO request);
     }
 }

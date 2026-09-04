@@ -29,14 +29,21 @@ namespace Task1.Repositories
 
         }
 
-        public async Task<User> Login(LoginRequestDTO user)
+        public async Task<User?> Login(LoginRequestDTO request)
         {
-            var userFound = await _dbcontext.Users.FirstOrDefaultAsync(u => u.Email == user.Email);
+            var userFound = await _dbcontext.Users
+                .FirstOrDefaultAsync(u => u.Email == request.Email);
 
-            if (userFound is null || !BCrypt.Net.BCrypt.Verify(user.Password, userFound.Password))
+            if (userFound == null)
+                return null;
+
+            if (!BCrypt.Net.BCrypt.Verify(
+                request.Password,
+                userFound.Password))
                 return null;
 
             return userFound;
         }
+
     }
 }
