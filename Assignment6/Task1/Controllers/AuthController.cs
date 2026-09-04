@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Task1.DTOs.Auth;
+using Task1.Enums;
 using Task1.Models;
 using Task1.Services;
 
@@ -69,7 +70,8 @@ namespace Task1.Controllers
                 Email = request.Email,
                 Password = BCrypt.Net.BCrypt.HashPassword(
                     request.Password),
-                Role = "User"
+                      Role = Role.User,
+                Department = Departments.HR
             };
 
             await _userService.CreateUser(user);

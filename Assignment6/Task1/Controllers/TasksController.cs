@@ -1,16 +1,15 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using Task1.DTOs;
+using Task1.Helper;
 using Task1.Services;
-using Task1.Helper; 
 
 namespace Task1.Controllers
 {
     [ApiController]
     [Route("api/task")]
-    [Authorize(Roles = "User")]
+    [Authorize]
     public class TaskController : ControllerBase
     {
         private readonly ITaskService _taskService;
@@ -27,10 +26,8 @@ namespace Task1.Controllers
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var userId = int.Parse(
-                User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-
-            var task = await _taskService.GetByIdAsync(id, userId);
+            var task = await _taskService
+                .GetByIdForAuthorizationAsync(id);
 
             if (task == null)
                 return NotFound();
@@ -47,10 +44,12 @@ namespace Task1.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateTaskRequestDTO request)
+        public async Task<IActionResult> Create(
+            CreateTaskRequestDTO request)
         {
             var userId = int.Parse(
-                User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+                User.FindFirstValue(
+                    ClaimTypes.NameIdentifier)!);
 
             var task = await _taskService.CreateAsync(
                 request,
@@ -66,13 +65,8 @@ namespace Task1.Controllers
             int id,
             UpdateTaskRequestDTO request)
         {
-            var userId = int.Parse(
-                User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-
-            var task = await _taskService.UpdateAsync(
-                id,
-                request,
-                userId);
+            var task = await _taskService
+                .GetByIdForAuthorizationAsync(id);
 
             if (task == null)
                 return NotFound();
@@ -85,16 +79,23 @@ namespace Task1.Controllers
             if (!result.Succeeded)
                 return Forbid();
 
-            return Ok(task);
+            var userId = int.Parse(
+                User.FindFirstValue(
+                    ClaimTypes.NameIdentifier)!);
+
+            var updatedTask = await _taskService.UpdateAsync(
+                id,
+                request,
+                userId);
+
+            return Ok(updatedTask);
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var userId = int.Parse(
-                User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
-
-            var task = await _taskService.GetByIdAsync(id, userId);
+            var task = await _taskService
+                .GetByIdForAuthorizationAsync(id);
 
             if (task == null)
                 return NotFound();
@@ -106,6 +107,10 @@ namespace Task1.Controllers
 
             if (!result.Succeeded)
                 return Forbid();
+
+            var userId = int.Parse(
+                User.FindFirstValue(
+                    ClaimTypes.NameIdentifier)!);
 
             var deleted = await _taskService.DeleteAsync(
                 id,

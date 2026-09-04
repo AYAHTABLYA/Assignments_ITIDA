@@ -29,19 +29,27 @@ namespace Task1.Data
             }
             );
 
-            modelBuilder.Entity<TaskApi>(entity => {
+            modelBuilder.Entity<TaskApi>(entity =>
+            {
                 entity.ToTable("Tasks");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
-                entity.Property(e => e.IsCompleted).HasDefaultValue(false);
-                entity.Property(e => e.Status).HasMaxLength(50);
-                entity.Property(e => e.DueDate);
-                entity.Property(e => e.CreatedAt);
-                entity.Property(e => e.UpdatedAt);
-              
 
-            }
-            );
+                entity.HasKey(e => e.Id);
+
+                entity.Property(e => e.Title)
+                    .IsRequired()
+                    .HasMaxLength(200);
+
+                entity.Property(e => e.IsCompleted)
+                    .HasDefaultValue(false);
+
+                entity.Property(e => e.Status)
+                    .HasMaxLength(50);
+
+                entity.HasOne(e => e.User)
+                    .WithMany(u => u.TasksItems)
+                    .HasForeignKey(e => e.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
 
 
             modelBuilder.ApplyConfiguration(new TaskItemConfiguration());

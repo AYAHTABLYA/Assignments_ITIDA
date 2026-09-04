@@ -1,4 +1,6 @@
-﻿namespace Task1.DTOs
+﻿using Task1.Enums;
+
+namespace Task1.DTOs
 {
     public class TaskItemDTO
     {
@@ -10,5 +12,6 @@
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
         public object UserId { get; internal set; }
+        public Role UserRole { get; set; }
     }
 }

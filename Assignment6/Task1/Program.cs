@@ -1,12 +1,14 @@
 using Asp.Versioning;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 
 using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 using System.Text;
+using Task1.Authorization;
 using Task1.Mapping;
 using Task1.Middleware;
 using Task1.Repositories;
@@ -94,6 +96,7 @@ builder.Services.AddApiVersioning(
         options.GroupNameFormat = "'v'VVV";
         options.SubstituteApiVersionInUrl = true;
     });
+builder.Services.AddScoped<IAuthorizationHandler, TaskAuthorizationHandler>();
 
 var app = builder.Build();
 app.UseMiddleware<GlobalExceptionMiddleware>();

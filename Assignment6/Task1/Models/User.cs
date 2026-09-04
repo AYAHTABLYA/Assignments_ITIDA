@@ -10,8 +10,8 @@ namespace Task1.Models
         public  string Name { get; set; }
 
 
-        public List<TaskApi> TasksItems { get; set; } = new();
 
+        public List<TaskApi> TasksItems { get; set; } = new();
 
 
         public ICollection<TaskItem> TaskItems = new List<TaskItem>();
@@ -24,7 +24,7 @@ namespace Task1.Models
         [MaxLength (255)]
         public string Password { get; set; }
 
-        public string Role { get; set; } = "User";
+        public Role Role { get; set; } = Role.User;
 
         public Departments Department { get; set; } = Departments.HR;
 

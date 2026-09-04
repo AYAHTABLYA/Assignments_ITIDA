@@ -27,6 +27,11 @@ namespace Task1.Mapping
                 .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
                 .ForMember(dest => dest.UpdatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))
                 .ForMember(dest => dest.DueDate, opt => opt.MapFrom(src => src.DueDate ?? default));
+
+            CreateMap<TaskApi, TaskItemDTO>()
+    .ForMember(
+        dest => dest.UserRole,
+        opt => opt.MapFrom(src => src.User.Role));
         }
     }
 }

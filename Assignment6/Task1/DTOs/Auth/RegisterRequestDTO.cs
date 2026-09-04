@@ -19,7 +19,7 @@ namespace Task1.DTOs.Auth
         [MaxLength(50)]
         public string Password { get; set; }
 
-        public Role Role { get; set; } = Role.User;
+     
         public Departments Department { get; set; } = Departments.HR;
 
     }
