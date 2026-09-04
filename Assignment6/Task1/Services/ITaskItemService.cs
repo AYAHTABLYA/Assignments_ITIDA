@@ -1,10 +1,13 @@
-﻿//using Task1.Models;
+﻿using Task1.Models;
 
-//namespace Task1.Services
-//{
-//    public interface ITaskItemService
-//    {
-//        public Task<TaskItem> CreateTask(TaskItem task);
-//        public Task<List<TaskItem>> GetAll();
-//    }
-//}
+namespace Task1.Services
+{
+    public interface ITaskItemService
+    {
+        public Task<TaskItem> CreateTask(TaskItem product);
+
+
+        public Task<IEnumerable<TaskItem>> GetAll();
+        public Task<TaskItem> GetTaskById(int id);
+    }
+}

@@ -2,12 +2,14 @@
 using Task1.Models;
 using Microsoft.EntityFrameworkCore;
 using static Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions;
+using Task1.DTOs.Auth;
 namespace Task1.Repositories
 {
     public class UserRepo : IUser
     {
 
         private readonly ApplicationDbContext _dbcontext;
+
         public UserRepo(ApplicationDbContext dbcontext)
         {
             _dbcontext = dbcontext;
@@ -27,10 +29,14 @@ namespace Task1.Repositories
 
         }
 
-        public async Task<User?> GetByEmail(string email)
+        public async Task<User> Login(LoginRequestDTO user)
         {
-            return await _dbcontext.Users
-                .FirstOrDefaultAsync(u => u.Email == email);
+            var userFound = await _dbcontext.Users.FirstOrDefaultAsync(u => u.Email == user.Email);
+
+            if (userFound is null || !BCrypt.Net.BCrypt.Verify(user.Password, userFound.Password))
+                return null;
+
+            return userFound;
         }
     }
 }

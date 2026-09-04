@@ -1,4 +1,5 @@
-﻿using Task1.Models;
+﻿using Task1.DTOs.Auth;
+using Task1.Models;
 
 namespace Task1.Services
 {
@@ -6,8 +7,8 @@ namespace Task1.Services
     {
         public Task<User> CreateUser(User user);
         public Task <List<User>>GetAll();
-
-
-        Task<User?> GetByEmail(string email);
+        public Task<User> Login(LoginRequestDTO requestDTO);
+       
+        Task Login(string email);
     }
 }

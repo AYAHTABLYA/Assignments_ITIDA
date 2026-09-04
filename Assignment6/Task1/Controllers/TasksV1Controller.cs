@@ -15,6 +15,7 @@ namespace Task1.Controllers
     public class TasksV1Controller : ControllerBase
     {
         private readonly ITaskService _taskService;
+
         public TasksV1Controller(ITaskService taskService)
         {
             _taskService = taskService;
@@ -28,19 +29,32 @@ namespace Task1.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<PagedResult<TaskSummaryDTO>>> GetAll([FromQuery] TaskFilterParam param)
+        public async Task<ActionResult<PagedResult<TaskSummaryDTO>>> GetAll(
+            [FromQuery] TaskFilterParam param)
         {
             var userId = GetCurrentUserId();
-            var result = await _taskService.GetAllAsync(param, userId);
+
+            var result = await _taskService.GetAllAsync(
+                param,
+                userId);
+
             return Ok(result);
         }
 
         [HttpPost]
-        public async Task<ActionResult<TaskItemDTO>> CreateTask([FromBody] CreateTaskRequestDTO request)
+        public async Task<ActionResult<TaskItemDTO>> CreateTask(
+            [FromBody] CreateTaskRequestDTO request)
         {
             var userId = GetCurrentUserId();
-            var created = await _taskService.CreateAsync(request, userId);
-            return Ok(created);
+
+            var created = await _taskService.CreateAsync(
+                request,
+                userId);
+
+            return CreatedAtAction(
+                nameof(CreateTask),
+                new { id = created.Id },
+                created);
         }
     }
 }

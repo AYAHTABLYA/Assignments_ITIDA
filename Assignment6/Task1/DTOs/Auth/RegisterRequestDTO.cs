@@ -1,12 +1,26 @@
-﻿namespace Task1.DTOs.Auth
+﻿using System.ComponentModel.DataAnnotations;
+using Task1.Enums;
+
+namespace Task1.DTOs.Auth
 {
     public class RegisterRequestDTO
     {
-        public string Name { get; set; } = string.Empty;
+        public int Id { get; set; } = 0;
 
-        public string Email { get; set; } = string.Empty;
+        [Required]
+        public string Name { get; set; }
 
-        public string Password { get; set; } = string.Empty;
+        [Required]
+        [EmailAddress]
+        [MaxLength(50)]
+        public string Email { get; set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Password { get; set; }
+
+        public Role Role { get; set; } = Role.User;
+        public Departments Department { get; set; } = Departments.HR;
 
     }
 }
