@@ -1,0 +1,17 @@
+.navbar {
+  background: var(--ink);
+  padding: 14px 24px;
+}
+
+.navbar_brand {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar_brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}

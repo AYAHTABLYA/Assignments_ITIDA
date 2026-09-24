@@ -1,0 +1,68 @@
+.movie_details_content {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) 1fr;
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.movie_details_poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.movie_details_info h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.movie_details_facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-bottom: 24px;
+}
+
+.movie_details_facts dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.movie_details_facts dd {
+  font-weight: 600;
+}
+
+.movie_details_rating {
+  color: var(--star);
+}
+
+.movie_details_description {
+  max-width: 60ch;
+  line-height: 1.65;
+}
+
+.movie_details_status {
+  margin-top: 28px;
+  color: var(--muted);
+}
+
+.movie_details_status h1 {
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.movie_details_error {
+  color: var(--danger);
+}
+
+@media (max-width: 700px) {
+  .movie_details_content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .movie_details_poster {
+    max-width: 280px;
+  }
+}

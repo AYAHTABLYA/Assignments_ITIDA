@@ -1,0 +1,10 @@
+.movie_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.movie_list_empty {
+  padding: 32px 0;
+  color: var(--muted);
+}

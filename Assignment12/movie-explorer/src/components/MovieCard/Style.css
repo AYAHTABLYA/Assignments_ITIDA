@@ -1,0 +1,44 @@
+.movie_card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.movie_card_poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.movie_card_body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px;
+}
+
+.movie_card_body h2 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.movie_card_meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.movie_card_rating {
+  color: var(--star);
+  font-weight: 600;
+  margin: 6px 0 14px;
+}
+
+.movie_card_actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}

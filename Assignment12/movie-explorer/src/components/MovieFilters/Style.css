@@ -1,0 +1,42 @@
+.movie_filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.movie_filters_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.movie_filters_field input {
+  min-width: 260px;
+}
+
+.movie_filters_field input,
+.movie_filters_field select {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.movie_filters_field input:focus-visible,
+.movie_filters_field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 560px) {
+  .movie_filters_field,
+  .movie_filters_field input {
+    width: 100%;
+    min-width: 0;
+  }
+}
