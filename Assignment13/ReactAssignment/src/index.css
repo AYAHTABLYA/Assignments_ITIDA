@@ -1,0 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --navy: #0f1b2d;
+  --navy-soft: #16253b;
+  --card: #fdfbf6;
+  --gold: #c9972f;
+  --gold-dark: #a67a1e;
+  --ink: #1c2430;
+  --muted: #6b7280;
+  --danger: #b3413a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--navy);
+  background-image:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(201, 151, 47, 0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 90%,
+      rgba(201, 151, 47, 0.06),
+      transparent 40%
+    );
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navy-soft);
+  color: #f2ede1;
+  padding: 18px 32px;
+  border-bottom: 1px solid rgba(201, 151, 47, 0.35);
+}
+
+.navbar .brand {
+  font-family: "Fraunces", serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Card container (form / profile) ===== */
+.container {
+  max-width: 420px;
+  margin: 56px auto;
+  background: var(--card);
+  padding: 36px 38px;
+  border-radius: 4px;
+  border: 1px solid rgba(201, 151, 47, 0.4);
+  box-shadow:
+    0 1px 0 rgba(201, 151, 47, 0.5),
+    0 20px 40px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+/* small badge-like corner accent, echoes an ID card */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 38px;
+  width: 44px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 0 0 3px 3px;
+}
+
+.container h2 {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 8px 0 24px;
+  color: var(--navy);
+}
+
+/* ===== Fields ===== */
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 2px solid #d8d2c2;
+  background: transparent;
+  font-size: 0.98rem;
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+
+input.invalid {
+  border-bottom-color: var(--danger);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+/* ===== Buttons ===== */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 3px;
+  padding: 11px 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.primary {
+  background: var(--gold);
+  color: #2a1e05;
+}
+
+button.primary:hover {
+  background: var(--gold-dark);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid #d8d2c2;
+}
+
+button.secondary:hover {
+  border-color: var(--gold);
+}
+
+button.danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(179, 65, 58, 0.4);
+}
+
+button.danger:hover {
+  background: rgba(179, 65, 58, 0.08);
+}
+
+/* ===== Profile card ===== */
+.profile-card p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.profile-card p strong {
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* ===== Switch link (Login / Register) ===== */
+.switch-link {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #cbd2dd;
+}
+
+.switch-link a {
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
